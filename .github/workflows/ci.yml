@@ -17,7 +17,7 @@ concurrency:
 jobs:
   server-api:
     name: Server API & OpenAPI (Postgres + SeaweedFS S3)
-    runs-on: ubuntu-latest
+    runs-on: graphide
     permissions:
       contents: read
       id-token: write # Codecov OIDC upload
@@ -120,7 +120,7 @@ jobs:
 
   server-trainer-torch:
     name: Trainer (CPU torch recipes, worker protocol and live worker tests, coverage gate)
-    runs-on: ubuntu-latest
+    runs-on: graphide
     permissions:
       contents: read
       id-token: write # Codecov OIDC upload
@@ -190,7 +190,7 @@ jobs:
 
   sdk-codegen:
     name: OpenAPI SDK Codegen
-    runs-on: ubuntu-latest
+    runs-on: graphide
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -220,7 +220,7 @@ jobs:
 
   sdks:
     name: SDKs (Python, TypeScript, Go)
-    runs-on: ubuntu-latest
+    runs-on: graphide
     permissions:
       contents: read
       id-token: write # Codecov OIDC upload
@@ -318,7 +318,7 @@ jobs:
 
   rust:
     name: Rust SDK & CLI (coverage gate)
-    runs-on: ubuntu-latest
+    runs-on: graphide
     permissions:
       contents: read
       id-token: write # Codecov OIDC upload
@@ -389,7 +389,7 @@ jobs:
 
   stack-smoke:
     name: grad local up --build and Helm on kind (smoke tests)
-    runs-on: ubuntu-latest
+    runs-on: graphide
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -440,7 +440,7 @@ jobs:
 
   packaging:
     name: Docker Compose & Helm Packaging
-    runs-on: ubuntu-latest
+    runs-on: graphide
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -668,7 +668,7 @@ jobs:
 
   versions:
     name: One version across the repo
-    runs-on: ubuntu-latest
+    runs-on: graphide
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -681,7 +681,7 @@ jobs:
 
   secrets:
     name: Secret Scan
-    runs-on: ubuntu-latest
+    runs-on: graphide
     timeout-minutes: 30
     steps:
       - name: Checkout
